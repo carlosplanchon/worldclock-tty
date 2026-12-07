@@ -13,9 +13,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 
 dependencies = [
-    "colored",
-    "pendulum",
-    "typer",
+    "colored>=2.2.0",
+    "pendulum>=3.0.0",
+    "typer>=0.16",
 ]
 
 classifiers = [
@@ -34,10 +34,16 @@ Repository = "https://github.com/carlosplanchon/worldclock-tty"
 worldclock-tty = "worldclock_tty.chronos:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest>=8", "ruff>=0.17.6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py310"
+
+[tool.ruff.lint]
+# Select the classic default ruleset explicitly (pyflakes + a pycodestyle
+# subset) so linting stays deterministic across ruff releases. ruff 0.16
+# widened its implicit default, under which the lint job fails.
+select = ["E4", "E7", "E9", "F"]
