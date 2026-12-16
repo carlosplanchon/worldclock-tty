@@ -34,7 +34,7 @@ Repository = "https://github.com/carlosplanchon/worldclock-tty"
 worldclock-tty = "worldclock_tty.chronos:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.17.6"]
+dev = ["pytest>=9.0.3", "ruff>=0.17.6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
