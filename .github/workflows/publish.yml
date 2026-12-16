@@ -12,10 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # No uv cache here: what goes to PyPI is built from scratch, never from
+      # a cache that another run saved.
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.14"
+          enable-cache: false
 
       - name: Build sdist and wheel
         run: uv build
