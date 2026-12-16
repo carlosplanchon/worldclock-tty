@@ -123,7 +123,7 @@ America/Buenos\_Aires, America/Caracas, America/La\_Paz, America/Lima, America/L
 
 ## Requirements
 
-Python 3.10+
+Python 3.11+
 
 ## License
 
