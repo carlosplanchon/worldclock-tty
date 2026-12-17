@@ -5,6 +5,9 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build distribution
@@ -20,8 +23,26 @@ jobs:
           python-version: "3.14"
           enable-cache: false
 
+      # A PyPI upload can never be replaced, so refuse to publish if the pushed
+      # tag and the packaged version disagree.
+      - name: Verify tag matches package version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(uv version --short)"
+          echo "tag=$TAG package=$PKG"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag v$TAG does not match pyproject version $PKG. Bump the version or fix the tag."
+            exit 1
+          fi
+
+      - name: Run tests
+        run: uv run --extra dev pytest -q
+
       - name: Build sdist and wheel
         run: uv build
+
+      - name: Check package metadata
+        run: uvx twine check dist/*
 
       - name: Upload distribution artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
